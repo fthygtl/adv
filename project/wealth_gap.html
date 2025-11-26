@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Wealth Inequality: A Data Story</title>
+    
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>The Wealth Gap</h1>
+        <p>Exploring household net worth as a percentage of disposable income across the globe.</p>
+        <div class="scroll-down">↓</div>
+    </header>
+
+    <section>
+        <h2>Introduction</h2>
+        <p class="text-block">
+            Wealth inequality is often measured by how much money households have accumulated relative to what they earn annually. 
+            This metric—<strong>Net Worth as a % of Disposable Income</strong>—reveals how "asset-rich" a nation's households are.
+        </p>
+        <p class="text-block">
+            In the dataset provided (2023), we see striking differences. Countries like <span class="highlight">Denmark</span> and <span class="highlight">Japan</span> sit at the top, indicating high savings, property values, or pension assets relative to income.
+        </p>
+    </section>
+
+    <section id="personal-scale">
+        <h2>Personal Scale: How far am I from a Billion?</h2>
+        <p class="text-block">
+            Click your country on the map to see the average annual salary and the historical timeline of that region.
+        </p>
+
+        <div class="chart-container">
+            <div id="map" style="width: 100%; height: 500px;"></div>
+
+            <div id="salaryInfo" style="margin-top:20px; font-size:1.2rem; text-align: center;">
+                <strong>Average Salary:</strong> <span id="avgSalary" style="color:#2ecc71">--</span> $ (PPP)
+                <br>
+                <strong>Years to 1 Billion:</strong> <span id="yearsToBillion" style="color:#e74c3c">--</span> Years
+            </div>
+
+            <div id="timeline-section" style="margin-top: 40px; padding: 20px; background: #f9f9f9; border-radius: 8px; border: 1px solid #eee;">
+                <h3 style="text-align:center; font-family: 'Roboto', sans-serif; margin-bottom: 5px; color: #555;">Historical Timeline</h3>
+                <h4 id="selected-country-timeline" style="text-align:center; color: #e74c3c; margin-top: 5px; min-height: 24px; font-weight: 300;">
+                    Select a country to start timeline...
+                </h4>
+                <div id="timeline-chart"></div>
+            </div>
+            <div id="pixelViz" style="margin-top:30px;"></div>
+        </div>
+    </section>
+
+
+        <section id="billionaires-power">
+        <h2>Billionaires Power</h2>
+        <p class="text-block">
+            A view of yearly government expenditure for specific sectors. Select a country and compare the expenditure to a billionaire's net worth
+            (choose a preset such as Elon Musk) against government expenditure categories: the vertical line will show the billionaire's net worth.
+        </p>
+
+        <div class="chart-container">
+            <div class="controls" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <label>Country:
+                    <select id="bpCountry"></select>
+                </label>
+
+                <!-- Year selector removed: using fixed year 2023 -->
+
+                <label>Billionaire preset:
+                    <select id="bpPreset" style="margin-left:6px;">
+                        <option value="476">Elon Musk — 476B€</option>
+                        <option value="258">Larry Page — 258B€</option>
+                        <option value="237">Jeff Bezos — 237B€</option>
+                        <option value="100">Bill Gates — 100B€</option>
+                    </select>
+                </label>
+            </div>
+        <div id="bpChart" style="margin-top:18px;"></div>
+
+        
+    <section>
+        <h2>Global Comparison</h2>
+        <p class="text-block">
+            Use the slider below to see how these figures have shifted over recent years. Notice how the pandemic years (2020-2021) often show a spike in net worth ratios due to forced savings and asset inflation, followed by a normalization in 2023.
+        </p>
+        
+        <div class="chart-container" id="bar-section">
+            <div class="loading-msg" id="bar-loading">Loading Data...</div>
+            <div class="controls" style="display:none; justify-content: center; align-items: center; gap: 15px;" id="bar-controls">
+                <span>2015</span>
+                <input type="range" id="yearSlider" min="0" max="3" value="3" step="1" style="width: 200px;">
+                <span>2023</span>
+                <div class="slider-label" id="yearDisplay" style="font-weight:bold; color:#e74c3c;">2023</div>
+            </div>
+            <div id="barchart"></div>
+        </div>
+
+        <p class="text-block" style="font-size: 0.9em; color: #666;">
+            <em>Note: Historical data for years prior to 2023 is simulated based on typical OECD trends to demonstrate the slider functionality.</em>
+        </p>
+    </section>
+
+    <section>
+        <h2>Concentration of Financial Power</h2>
+        <p class="text-block">
+            While the bar chart shows rankings, it is crucial to understand the <strong>share of accumulated wealth potential</strong>. 
+        </p>
+        <p class="text-block">
+            The chart below aggregates the total "wealth percentage points" of the dataset. It highlights how the top 5 economies in this list hold a significant portion of the total wealth-to-income ratio.
+        </p>
+
+        <div class="chart-container">
+            <div class="loading-msg" id="pie-loading">Loading Data...</div>
+            <div id="piechart"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Data Visualization generated with D3.js</p>
+        <p>Based on 2024 OECD Earnings Data</p>
+    </footer>
+
+    <div id="tooltip" class="tooltip"></div>
+
+</body>
+</html>

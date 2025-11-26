@@ -1,0 +1,326 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #e74c3c;
+    --bg: #f9f9f9;
+    --text: #333;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Merriweather', serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+}
+
+h1, h2, h3 {
+    font-family: 'Roboto', sans-serif;
+    color: var(--primary);
+}
+
+/* Hero Section */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    max-width: 600px;
+    opacity: 0.9;
+}
+
+.scroll-down {
+    margin-top: 50px;
+    animation: bounce 2s infinite;
+    font-size: 2rem;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* Narrative Sections */
+section {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.text-block {
+    margin-bottom: 40px;
+}
+
+.highlight {
+    background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+    padding: 0 5px;
+    font-weight: bold;
+}
+
+/* Chart Containers */
+.chart-container {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 400px; /* Prevent collapse while loading */
+}
+
+.loading-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Roboto', sans-serif;
+    color: #777;
+    text-align: center;
+    width: 80%;
+}
+
+.error-box {
+    color: #c0392b;
+    background: #fadbd8;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #c0392b;
+    font-size: 0.9rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.slider-label {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin: 0 15px;
+    color: var(--accent);
+}
+
+input[type=range] {
+    width: 200px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Tooltip */
+.tooltip {
+    position: absolute;
+    text-align: center;
+    padding: 8px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10;
+}
+
+/* Pie Chart Legend */
+.legend {
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+}
+
+.axis text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 50px;
+    background: var(--primary);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+}
+
+#pixelViz {
+    display: grid;
+    grid-template-columns: repeat(50, 10px);
+    grid-gap: 1px;
+    margin-top: 20px;
+}
+
+.pixel {
+    width: 10px;
+    height: 10px;
+    background-color: #3498db;
+}
+
+.pixel.highlight {
+    background-color: #e74c3c;
+}
+
+#map svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Pixel Visualization Container */
+#pixelViz {
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(40px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* title animation */
+#pixelViz h3 {
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { 
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3); 
+    }
+    50% { 
+        text-shadow: 2px 2px 20px rgba(255,255,255,0.5), 
+                     2px 2px 4px rgba(0,0,0,0.3); 
+    }
+}
+
+/* Timeline hover effects */
+#pixelViz svg circle {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#pixelViz svg circle:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+}
+
+/* Timeline text hover */
+#pixelViz svg text {
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Completion message animation */
+#pixelViz div[style*="linear-gradient(135deg, #f093fb"] {
+    box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+    animation: bounce 1s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-10px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(-5px); }
+}
+
+/* Responsive Timeline */
+@media (max-width: 768px) {
+    #pixelViz h3 {
+        font-size: 24px !important;
+    }
+    
+    #pixelViz div[style*="font-size: 24px"] {
+        font-size: 18px !important;
+    }
+    
+    #pixelViz svg text {
+        font-size: 9px !important;
+    }
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Timeline container hover */
+#pixelViz div[style*="background: white"] {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#pixelViz div[style*="background: white"]:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1), 
+                0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Gradient background animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#pixelViz > div > div:first-child {
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+}
+
+/* Moving dot pulse effect */
+@keyframes dotPulse {
+    0%, 100% { 
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8)); 
+    }
+    50% { 
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1)); 
+    }
+    }
+/* Ensure Billionaires Power chart isn't clipped on the right */
+#billionaires-power .chart-container {
+    overflow: visible; /* allow edge markers and labels to show */
+    padding-right: 80px; /* give extra room on the right for labels/arrow */
+    min-height: 560px; /* a bit taller to fit labels */
+}
+
+#bpChart, #bpChart svg {
+    overflow: visible;
+    width: 100%;
+    display: block;
+}
+
+/* Edge arrow styling */
+.edge-arrow {
+    fill: crimson;
+    opacity: 0.95;
+}
+
+.billionaire text {
+    pointer-events: auto;
+
+}
